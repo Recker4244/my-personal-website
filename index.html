@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personal Portfolio</title>
+  <style>
+    /* Base theme and reset */
+    :root {
+      --bg: #080f0c;
+      --panel: #101a15;
+      --panel-soft: #14221b;
+      --text: #edf8f1;
+      --muted: #a8b8ae;
+      --green: #35f28b;
+      --green-soft: rgba(53, 242, 139, 0.14);
+      --border: rgba(237, 248, 241, 0.12);
+      --shadow: 0 22px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(53, 242, 139, 0.13), transparent 28rem),
+        linear-gradient(135deg, #050907 0%, var(--bg) 48%, #0b1510 100%);
+      color: var(--text);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    /* Header and navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      border-bottom: 1px solid var(--border);
+      background: rgba(8, 15, 12, 0.86);
+      backdrop-filter: blur(16px);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 72px;
+      gap: 20px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .brand-mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border: 1px solid rgba(53, 242, 139, 0.42);
+      border-radius: 8px;
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 8px;
+      color: var(--muted);
+      font-size: 0.95rem;
+      transition: color 180ms ease, background 180ms ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+
+    /* Hero introduction */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 48px;
+      min-height: calc(100vh - 72px);
+      padding: 72px 0;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+      color: var(--green);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 18px var(--green);
+    }
+
+    h1 {
+      max-width: 760px;
+      font-size: clamp(2.8rem, 7vw, 5.8rem);
+      line-height: 0.98;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 660px;
+      margin-top: 24px;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 20px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      font-weight: 700;
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-2px);
+      border-color: rgba(53, 242, 139, 0.6);
+    }
+
+    .button.primary {
+      border-color: transparent;
+      background: var(--green);
+      color: #041009;
+    }
+
+    .profile-card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: linear-gradient(160deg, var(--panel), var(--panel-soft));
+      box-shadow: var(--shadow);
+    }
+
+    .profile-art {
+      display: grid;
+      min-height: 420px;
+      place-items: center;
+      padding: 34px;
+      background:
+        linear-gradient(rgba(53, 242, 139, 0.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(53, 242, 139, 0.08) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    .avatar {
+      display: grid;
+      width: min(260px, 72vw);
+      aspect-ratio: 1;
+      place-items: center;
+      border: 1px solid rgba(53, 242, 139, 0.42);
+      border-radius: 50%;
+      background: #0b1510;
+      color: var(--green);
+      font-size: clamp(4rem, 14vw, 8rem);
+      font-weight: 800;
+      box-shadow: 0 0 0 18px rgba(53, 242, 139, 0.05);
+    }
+
+    .profile-meta {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border-top: 1px solid var(--border);
+    }
+
+    .profile-meta div {
+      padding: 20px;
+      border-right: 1px solid var(--border);
+    }
+
+    .profile-meta div:last-child {
+      border-right: 0;
+    }
+
+    .profile-meta strong {
+      display: block;
+      color: var(--green);
+      font-size: 1.4rem;
+    }
+
+    .profile-meta span {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* Shared section layout */
+    section {
+      padding: 78px 0;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+
+    .section-heading h2 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.05;
+    }
+
+    .section-heading p {
+      max-width: 520px;
+      color: var(--muted);
+    }
+
+    /* About me section */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    .about-panel,
+    .skill-panel,
+    .project-card,
+    .contact-panel {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: rgba(16, 26, 21, 0.82);
+    }
+
+    .about-panel {
+      padding: 28px;
+    }
+
+    .about-panel p {
+      color: var(--muted);
+    }
+
+    .about-panel p + p {
+      margin-top: 16px;
+    }
+
+    .quick-list {
+      display: grid;
+      gap: 12px;
+      margin-top: 24px;
+      list-style: none;
+    }
+
+    .quick-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+    }
+
+    .quick-list strong {
+      color: var(--text);
+    }
+
+    /* Skills and project cards */
+    .skills-grid,
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .skill-panel,
+    .project-card {
+      padding: 24px;
+      transition: transform 180ms ease, border-color 180ms ease;
+    }
+
+    .skill-panel:hover,
+    .project-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(53, 242, 139, 0.48);
+    }
+
+    .skill-panel h3,
+    .project-card h3 {
+      margin-bottom: 10px;
+      color: var(--text);
+      font-size: 1.12rem;
+    }
+
+    .skill-panel p,
+    .project-card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 0 10px;
+      border: 1px solid rgba(53, 242, 139, 0.28);
+      border-radius: 8px;
+      background: var(--green-soft);
+      color: var(--green);
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    /* Contact footer */
+    .contact-panel {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 22px;
+      padding: 32px;
+    }
+
+    .contact-panel p {
+      color: var(--muted);
+      max-width: 680px;
+    }
+
+    footer {
+      padding: 30px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 860px) {
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 16px 0;
+      }
+
+      .nav-links {
+        width: 100%;
+        overflow-x: auto;
+        padding-bottom: 4px;
+      }
+
+      .hero,
+      .about-grid,
+      .contact-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        min-height: auto;
+        padding-top: 56px;
+      }
+
+      .skills-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-heading {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .contact-panel {
+        justify-items: start;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .profile-meta {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-meta div {
+        border-right: 0;
+      }
+
+      .actions,
+      .button {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header with quick page navigation -->
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="Portfolio home">
+        <span class="brand-mark">A</span>
+        <span>Ashutosh Portfolio</span>
+      </a>
+      <ul class="nav-links">
+        <li><a class="active" href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="home">
+    <!-- Hero section introducing the portfolio owner -->
+    <section class="hero container" aria-labelledby="hero-title">
+      <div>
+        <span class="eyebrow">Open to opportunities</span>
+        <h1 id="hero-title">Building thoughtful digital experiences with clarity and purpose.</h1>
+        <p>
+          I am a curious builder who enjoys turning complex ideas into simple,
+          useful products. This portfolio highlights my work, interests, and the
+          skills I bring to collaborative teams.
+        </p>
+        <div class="actions">
+          <a class="button primary" href="#projects">View Projects</a>
+          <a class="button" href="#contact">Get in Touch</a>
+        </div>
+      </div>
+
+      <aside class="profile-card" aria-label="Profile summary">
+        <div class="profile-art">
+          <div class="avatar" aria-hidden="true">A</div>
+        </div>
+        <div class="profile-meta">
+          <div>
+            <strong>3+</strong>
+            <span>Focus areas</span>
+          </div>
+          <div>
+            <strong>8</strong>
+            <span>Core skills</span>
+          </div>
+          <div>
+            <strong>99+</strong>
+            <span>Curiosity</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- About me section with personal background -->
+    <section id="about" class="container" aria-labelledby="about-title">
+      <div class="section-heading">
+        <h2 id="about-title">About Me</h2>
+        <p>
+          A short snapshot of how I think, work, and learn.
+        </p>
+      </div>
+      <div class="about-grid">
+        <article class="about-panel">
+          <p>
+            I like working at the intersection of business, systems, and design.
+            My approach is practical: understand the problem, map the moving
+            parts, and build solutions that people can actually use.
+          </p>
+          <p>
+            Whether I am analyzing a workflow, designing a web page, or learning
+            a new tool, I care about clear communication, strong fundamentals,
+            and steady improvement.
+          </p>
+        </article>
+
+        <article class="about-panel">
+          <ul class="quick-list" aria-label="Personal details">
+            <li><strong>Location</strong><span>India</span></li>
+            <li><strong>Interests</strong><span>Technology, strategy, systems</span></li>
+            <li><strong>Style</strong><span>Analytical, calm, collaborative</span></li>
+            <li><strong>Goal</strong><span>Create useful, polished work</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <!-- Skills section showing strengths -->
+    <section id="skills" class="container" aria-labelledby="skills-title">
+      <div class="section-heading">
+        <h2 id="skills-title">Skills</h2>
+        <p>
+          A balanced mix of technical curiosity, business thinking, and execution.
+        </p>
+      </div>
+      <div class="skills-grid">
+        <article class="skill-panel">
+          <h3>Web Foundations</h3>
+          <p>HTML, CSS, responsive layouts, and clean single-page interfaces.</p>
+        </article>
+        <article class="skill-panel">
+          <h3>Systems Thinking</h3>
+          <p>Breaking down processes, finding dependencies, and improving flows.</p>
+        </article>
+        <article class="skill-panel">
+          <h3>Business Analysis</h3>
+          <p>Understanding goals, constraints, users, and measurable outcomes.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Projects section with sample portfolio work -->
+    <section id="projects" class="container" aria-labelledby="projects-title">
+      <div class="section-heading">
+        <h2 id="projects-title">Projects</h2>
+        <p>
+          Replace these examples with your own assignments, case studies, or apps.
+        </p>
+      </div>
+      <div class="projects-grid">
+        <article class="project-card">
+          <h3>Process Mapping Study</h3>
+          <p>Documented a workflow, identified delays, and recommended clearer handoffs.</p>
+          <div class="tags">
+            <span class="tag">Systems</span>
+            <span class="tag">Analysis</span>
+          </div>
+        </article>
+        <article class="project-card">
+          <h3>Portfolio Website</h3>
+          <p>Designed and built this responsive personal portfolio in one HTML file.</p>
+          <div class="tags">
+            <span class="tag">HTML</span>
+            <span class="tag">CSS</span>
+          </div>
+        </article>
+        <article class="project-card">
+          <h3>Business Case Review</h3>
+          <p>Evaluated a business problem using structured reasoning and concise recommendations.</p>
+          <div class="tags">
+            <span class="tag">Strategy</span>
+            <span class="tag">Research</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Contact section for calls to action -->
+    <section id="contact" class="container" aria-labelledby="contact-title">
+      <div class="contact-panel">
+        <div>
+          <h2 id="contact-title">Let us connect.</h2>
+          <p>
+            I am always interested in thoughtful conversations, new projects, and
+            opportunities to learn with ambitious people.
+          </p>
+        </div>
+        <a id="emailButton" class="button primary" href="mailto:hello@example.com">Email Me</a>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer with simple ownership note -->
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> Ashutosh. Built with HTML, CSS, and JavaScript.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Set the current year in the footer.
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Highlight the active navigation link while scrolling.
+    const sections = document.querySelectorAll("main section[id], main[id]");
+    const navLinks = document.querySelectorAll(".nav-links a");
+
+    const activateLink = () => {
+      let currentId = "home";
+
+      sections.forEach((section) => {
+        const sectionTop = section.offsetTop - 120;
+        if (window.scrollY >= sectionTop) {
+          currentId = section.getAttribute("id");
+        }
+      });
+
+      navLinks.forEach((link) => {
+        link.classList.toggle("active", link.getAttribute("href") === `#${currentId}`);
+      });
+    };
+
+    window.addEventListener("scroll", activateLink);
+    activateLink();
+  </script>
+</body>
+</html>
