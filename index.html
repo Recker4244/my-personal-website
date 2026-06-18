@@ -3,19 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Personal Portfolio</title>
+  <title>Ashutosh Portfolio</title>
   <style>
     /* Base theme and reset */
     :root {
-      --bg: #080f0c;
-      --panel: #101a15;
-      --panel-soft: #14221b;
-      --text: #edf8f1;
-      --muted: #a8b8ae;
-      --green: #35f28b;
-      --green-soft: rgba(53, 242, 139, 0.14);
-      --border: rgba(237, 248, 241, 0.12);
-      --shadow: 0 22px 60px rgba(0, 0, 0, 0.35);
+      --bg: #f5f7fb;
+      --panel: #ffffff;
+      --panel-soft: #eef4f6;
+      --text: #172033;
+      --muted: #5f6f82;
+      --green: #0f766e;
+      --green-soft: rgba(15, 118, 110, 0.1);
+      --border: rgba(23, 32, 51, 0.12);
+      --shadow: 0 18px 45px rgba(23, 32, 51, 0.1);
     }
 
     * {
@@ -31,11 +31,12 @@
     body {
       min-height: 100vh;
       background:
-        radial-gradient(circle at 18% 12%, rgba(53, 242, 139, 0.13), transparent 28rem),
-        linear-gradient(135deg, #050907 0%, var(--bg) 48%, #0b1510 100%);
+        linear-gradient(180deg, rgba(15, 118, 110, 0.08) 0%, transparent 360px),
+        var(--bg);
       color: var(--text);
       font-family: Arial, Helvetica, sans-serif;
       line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }
 
     a {
@@ -59,7 +60,7 @@
       top: 0;
       z-index: 10;
       border-bottom: 1px solid var(--border);
-      background: rgba(8, 15, 12, 0.86);
+      background: rgba(255, 255, 255, 0.88);
       backdrop-filter: blur(16px);
     }
 
@@ -77,6 +78,7 @@
       gap: 10px;
       font-weight: 800;
       letter-spacing: 0;
+      color: #111827;
     }
 
     .brand-mark {
@@ -84,10 +86,10 @@
       width: 38px;
       height: 38px;
       place-items: center;
-      border: 1px solid rgba(53, 242, 139, 0.42);
+      border: 1px solid rgba(15, 118, 110, 0.2);
       border-radius: 8px;
-      background: var(--green-soft);
-      color: var(--green);
+      background: #0f766e;
+      color: #ffffff;
     }
 
     .nav-links {
@@ -141,13 +143,13 @@
       height: 10px;
       border-radius: 50%;
       background: var(--green);
-      box-shadow: 0 0 18px var(--green);
+      box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.12);
     }
 
     h1 {
       max-width: 760px;
-      font-size: clamp(2.8rem, 7vw, 5.8rem);
-      line-height: 0.98;
+      font-size: clamp(2.6rem, 6vw, 4.9rem);
+      line-height: 1.04;
       letter-spacing: 0;
     }
 
@@ -173,6 +175,7 @@
       padding: 0 20px;
       border: 1px solid var(--border);
       border-radius: 8px;
+      background: rgba(255, 255, 255, 0.72);
       color: var(--text);
       font-weight: 700;
       transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
@@ -180,13 +183,19 @@
 
     .button:hover {
       transform: translateY(-2px);
-      border-color: rgba(53, 242, 139, 0.6);
+      border-color: rgba(15, 118, 110, 0.45);
+      background: #ffffff;
     }
 
     .button.primary {
       border-color: transparent;
       background: var(--green);
-      color: #041009;
+      color: #ffffff;
+    }
+
+    .button.primary:hover {
+      background: #115e59;
+      color: #ffffff;
     }
 
     .profile-card {
@@ -194,7 +203,7 @@
       overflow: hidden;
       border: 1px solid var(--border);
       border-radius: 8px;
-      background: linear-gradient(160deg, var(--panel), var(--panel-soft));
+      background: var(--panel);
       box-shadow: var(--shadow);
     }
 
@@ -204,9 +213,10 @@
       place-items: center;
       padding: 34px;
       background:
-        linear-gradient(rgba(53, 242, 139, 0.08) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(53, 242, 139, 0.08) 1px, transparent 1px);
-      background-size: 28px 28px;
+        linear-gradient(135deg, rgba(15, 118, 110, 0.1), transparent 54%),
+        linear-gradient(rgba(23, 32, 51, 0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(23, 32, 51, 0.06) 1px, transparent 1px);
+      background-size: auto, 32px 32px, 32px 32px;
     }
 
     .avatar {
@@ -214,13 +224,13 @@
       width: min(260px, 72vw);
       aspect-ratio: 1;
       place-items: center;
-      border: 1px solid rgba(53, 242, 139, 0.42);
+      border: 1px solid rgba(15, 118, 110, 0.22);
       border-radius: 50%;
-      background: #0b1510;
+      background: #ffffff;
       color: var(--green);
       font-size: clamp(4rem, 14vw, 8rem);
       font-weight: 800;
-      box-shadow: 0 0 0 18px rgba(53, 242, 139, 0.05);
+      box-shadow: 0 18px 42px rgba(23, 32, 51, 0.12);
     }
 
     .profile-meta {
@@ -263,7 +273,7 @@
     }
 
     .section-heading h2 {
-      font-size: clamp(2rem, 4vw, 3rem);
+      font-size: clamp(1.8rem, 3.4vw, 2.55rem);
       line-height: 1.05;
     }
 
@@ -286,7 +296,8 @@
     .contact-panel {
       border: 1px solid var(--border);
       border-radius: 8px;
-      background: rgba(16, 26, 21, 0.82);
+      background: rgba(255, 255, 255, 0.9);
+      box-shadow: 0 12px 30px rgba(23, 32, 51, 0.06);
     }
 
     .about-panel {
@@ -339,7 +350,8 @@
     .skill-panel:hover,
     .project-card:hover {
       transform: translateY(-4px);
-      border-color: rgba(53, 242, 139, 0.48);
+      border-color: rgba(15, 118, 110, 0.34);
+      box-shadow: 0 16px 34px rgba(23, 32, 51, 0.09);
     }
 
     .skill-panel h3,
@@ -367,7 +379,7 @@
       align-items: center;
       min-height: 30px;
       padding: 0 10px;
-      border: 1px solid rgba(53, 242, 139, 0.28);
+      border: 1px solid rgba(15, 118, 110, 0.22);
       border-radius: 8px;
       background: var(--green-soft);
       color: var(--green);
@@ -474,12 +486,14 @@
     <!-- Hero section introducing the portfolio owner -->
     <section class="hero container" aria-labelledby="hero-title">
       <div>
-        <span class="eyebrow">Open to opportunities</span>
-        <h1 id="hero-title">Building thoughtful digital experiences with clarity and purpose.</h1>
+        <span class="eyebrow">MBA student and product management aspirant</span>
+        <h1 id="hero-title">Bringing engineering depth into business and product thinking.</h1>
         <p>
-          I am a curious builder who enjoys turning complex ideas into simple,
-          useful products. This portfolio highlights my work, interests, and the
-          skills I bring to collaborative teams.
+          I am a current MBA student at XIM University, Bhubaneswar, with a
+          B.Tech in Computer Science and Engineering and more than two years of
+          experience as a software engineer. I am now focused on pivoting into
+          product management, where I can connect technology, users, and business
+          outcomes.
         </p>
         <div class="actions">
           <a class="button primary" href="#projects">View Projects</a>
@@ -493,16 +507,16 @@
         </div>
         <div class="profile-meta">
           <div>
-            <strong>3+</strong>
-            <span>Focus areas</span>
+            <strong>MBA</strong>
+            <span>XIM University</span>
           </div>
           <div>
-            <strong>8</strong>
-            <span>Core skills</span>
+            <strong>2+</strong>
+            <span>Years engineering</span>
           </div>
           <div>
-            <strong>99+</strong>
-            <span>Curiosity</span>
+            <strong>PM</strong>
+            <span>Career pivot</span>
           </div>
         </div>
       </aside>
@@ -513,29 +527,34 @@
       <div class="section-heading">
         <h2 id="about-title">About Me</h2>
         <p>
-          A short snapshot of how I think, work, and learn.
+          A short snapshot of my academic background, work experience, and next direction.
         </p>
       </div>
       <div class="about-grid">
         <article class="about-panel">
           <p>
-            I like working at the intersection of business, systems, and design.
-            My approach is practical: understand the problem, map the moving
-            parts, and build solutions that people can actually use.
+            I am currently pursuing my MBA at XIM University, Bhubaneswar, after
+            completing my undergraduate degree in Computer Science and
+            Engineering. My academic and professional path has helped me build a
+            strong foundation in technology, structured problem solving, and
+            analytical thinking.
           </p>
           <p>
-            Whether I am analyzing a workflow, designing a web page, or learning
-            a new tool, I care about clear communication, strong fundamentals,
-            and steady improvement.
+            Before joining the MBA program, I worked as a software engineer for
+            more than two years. That experience gave me hands-on exposure to
+            building products, collaborating with teams, understanding technical
+            tradeoffs, and delivering reliable solutions. I am now looking to
+            move into product management, combining my engineering background
+            with business strategy and user-focused decision making.
           </p>
         </article>
 
         <article class="about-panel">
           <ul class="quick-list" aria-label="Personal details">
-            <li><strong>Location</strong><span>India</span></li>
-            <li><strong>Interests</strong><span>Technology, strategy, systems</span></li>
-            <li><strong>Style</strong><span>Analytical, calm, collaborative</span></li>
-            <li><strong>Goal</strong><span>Create useful, polished work</span></li>
+            <li><strong>Current Program</strong><span>MBA at XIM University, Bhubaneswar</span></li>
+            <li><strong>Undergraduate Degree</strong><span>B.Tech in Computer Science and Engineering</span></li>
+            <li><strong>Experience</strong><span>2+ years as a software engineer</span></li>
+            <li><strong>Goal</strong><span>Pivot into product management</span></li>
           </ul>
         </article>
       </div>
@@ -546,21 +565,21 @@
       <div class="section-heading">
         <h2 id="skills-title">Skills</h2>
         <p>
-          A balanced mix of technical curiosity, business thinking, and execution.
+          A mix of software engineering experience, MBA learning, and product mindset.
         </p>
       </div>
       <div class="skills-grid">
         <article class="skill-panel">
-          <h3>Web Foundations</h3>
-          <p>HTML, CSS, responsive layouts, and clean single-page interfaces.</p>
+          <h3>Software Engineering</h3>
+          <p>Practical experience building, debugging, and delivering software in team environments.</p>
         </article>
         <article class="skill-panel">
-          <h3>Systems Thinking</h3>
-          <p>Breaking down processes, finding dependencies, and improving flows.</p>
+          <h3>Product Thinking</h3>
+          <p>Connecting user needs, business goals, technical feasibility, and measurable outcomes.</p>
         </article>
         <article class="skill-panel">
           <h3>Business Analysis</h3>
-          <p>Understanding goals, constraints, users, and measurable outcomes.</p>
+          <p>Using MBA coursework and structured reasoning to analyze markets, problems, and strategy.</p>
         </article>
       </div>
     </section>
@@ -570,13 +589,13 @@
       <div class="section-heading">
         <h2 id="projects-title">Projects</h2>
         <p>
-          Replace these examples with your own assignments, case studies, or apps.
+          Selected work and learning areas that reflect my transition from engineering to product.
         </p>
       </div>
       <div class="projects-grid">
         <article class="project-card">
-          <h3>Process Mapping Study</h3>
-          <p>Documented a workflow, identified delays, and recommended clearer handoffs.</p>
+          <h3>MBA Systems Assignment</h3>
+          <p>Applied systems thinking to understand workflows, dependencies, and improvement opportunities.</p>
           <div class="tags">
             <span class="tag">Systems</span>
             <span class="tag">Analysis</span>
@@ -584,18 +603,18 @@
         </article>
         <article class="project-card">
           <h3>Portfolio Website</h3>
-          <p>Designed and built this responsive personal portfolio in one HTML file.</p>
+          <p>Designed and built this responsive personal portfolio to present my background and career goals.</p>
           <div class="tags">
             <span class="tag">HTML</span>
             <span class="tag">CSS</span>
           </div>
         </article>
         <article class="project-card">
-          <h3>Business Case Review</h3>
-          <p>Evaluated a business problem using structured reasoning and concise recommendations.</p>
+          <h3>Product Management Pivot</h3>
+          <p>Building product sense by combining engineering experience with business and customer insight.</p>
           <div class="tags">
+            <span class="tag">Product</span>
             <span class="tag">Strategy</span>
-            <span class="tag">Research</span>
           </div>
         </article>
       </div>
@@ -607,8 +626,9 @@
         <div>
           <h2 id="contact-title">Let us connect.</h2>
           <p>
-            I am always interested in thoughtful conversations, new projects, and
-            opportunities to learn with ambitious people.
+            I am interested in product management conversations, internships,
+            projects, and opportunities where technology and business strategy
+            come together.
           </p>
         </div>
         <a id="emailButton" class="button primary" href="mailto:hello@example.com">Email Me</a>
